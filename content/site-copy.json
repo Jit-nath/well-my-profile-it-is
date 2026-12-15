@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "title": "Jitendra — Personal Archive Terminal",
-    "description": "Jitendra's personal archive, served from a terminal."
+    "title": "Jit Debnath — Personal Archive Terminal",
+    "description": "Jit Debnath's personal archive, served from a terminal."
   },
   "terminal": {
     "prompt": "visitor@JitNath:~$",
@@ -37,7 +37,7 @@
       "T": ["#####", "  #  ", "  #  ", "  #  ", "  #  "],
       "R": ["#### ", "#   #", "#### ", "#  # ", "#   #"]
     },
-    "intro": "I build AI backends and scalable systems. Type `help` to see what's running."
+    "intro": "I build backend systems and AI infrastructure. Type `help` to see what's running."
   },
   "commands": {
     "help": [
@@ -57,108 +57,235 @@
     "grepFound": "Found {count} matching entries for “{needle}”:",
     "grepNoMatches": "No log entries matched “{needle}”.",
     "grepNotFound": "grep: {file} does not exist in /var/log/jit",
-    "whoami": "Jit — backend engineer focused on retrieval, vector search, and infrastructure.",
+    "whoami": "Jit Debnath — backend and AI engineer focused on backend systems, AI infrastructure, retrieval, and vector search.",
     "openTab": "Opening {tab} in a new tab…",
     "version": "JIT-OS 1.0.26  /  BUILT WITH NEXT.JS + REACT  /  HUMANWARE INSIDE",
     "unknown": "command not found: {command}. Try “help” to see what works here."
   },
-  "logFiles": [
-    {
-      "path": "/var/log/jit/boot.log",
-      "records": [
-        { "time": "2026-12-15 03:41:14", "level": "INFO", "service": "kernel", "message": "booting jit.dev v4 (final-year build), 4th year of 4" },
-        { "time": "2026-12-15 03:41:21", "level": "INFO", "service": "net", "message": "listening on :443, all systems nominal" },
-        { "time": "2026-12-15 03:41:26", "level": "WARN", "service": "sleep", "message": "resource below threshold, continuing anyway" }
-      ]
-    },
-    {
-      "path": "/var/log/jit/whoami.log",
-      "records": [
-        { "time": "2026-12-15 03:41:33", "level": "INFO", "service": "profile", "message": "name=Jit role=backend engineer focus=retrieval, vector search, infra" },
-        { "time": "2026-12-15 03:41:37", "level": "INFO", "service": "edu", "message": "B.Tech Computer Science, Sister Nivedita University, Kolkata, 2023 to 2027, cgpa=8.21" },
-        { "time": "2026-12-15 03:41:38", "level": "INFO", "service": "community", "message": "Development Lead at LNC Network, 18-member open-source developer community" }
-      ]
-    },
-    {
-      "path": "/var/log/jit/services.log",
-      "records": [
-        { "time": "2026-12-15 03:41:45", "level": "INFO", "service": "cartography", "message": "semantic retrieval microservice · status=shipped" },
-        { "time": "2026-12-15 03:41:49", "level": "INFO", "service": "dandeliondb", "message": "embedded vector database for edge devices · aiming to be the SQLite of vector DBs · status=in progress" },
-        { "time": "2026-12-15 03:41:51", "level": "INFO", "service": "c-server", "message": "hand-written C++ webserver on Windows · status=running" },
-        { "time": "2026-12-15 03:41:57", "level": "DEBUG", "service": "slm", "message": "small language model trained from scratch on my own GPU · loss still falling" },
-        { "time": "2026-12-15 03:42:01", "level": "DEBUG", "service": "life.ts", "message": "Game of Life that reseeds itself instead of dying out · no visual jumps" },
-        { "time": "2026-12-15 03:42:03", "level": "ERROR", "service": "langchain", "message": "dependency not found · writing the replacement myself" }
-      ]
-    },
-    {
-      "path": "/var/log/jit/hiring.log",
-      "records": [
-        { "time": "2026-12-15 03:42:06", "level": "WARN", "service": "job-search", "message": "open to software engineering roles · interview prep: DSA, systems, backend" },
-        { "time": "2026-12-15 03:42:10", "level": "INFO", "service": "availability", "message": "graduating 2027 · can start sooner for the right team" },
-        { "time": "2026-12-15 03:42:15", "level": "INFO", "service": "contact", "message": "email=you@example.com · github=github.com/yourname · linkedin=/in/yourname" }
-      ]
-    }
-  ],
+    "logFiles": [
+      {
+        "path": "/var/log/jit/boot.log",
+        "records": [
+          {
+            "time": "2026-12-15 03:41:14",
+            "level": "INFO",
+            "service": "kernel",
+            "message": "booting jit.dev v4 (final-year build), B.Tech CSE 2023-2027"
+          },
+          {
+            "time": "2026-12-15 03:41:21",
+            "level": "INFO",
+            "service": "net",
+            "message": "listening on :443, all systems nominal"
+          },
+          {
+            "time": "2026-12-15 03:41:26",
+            "level": "WARN",
+            "service": "sleep",
+            "message": "resource below threshold, continuing anyway"
+          }
+        ]
+      },
+      {
+        "path": "/var/log/jit/whoami.log",
+        "records": [
+          {
+            "time": "2026-12-15 03:41:33",
+            "level": "INFO",
+            "service": "profile",
+            "message": "name=Jit Debnath role=backend and AI engineer focus=backend systems, AI infrastructure, retrieval, vector search"
+          },
+          {
+            "time": "2026-12-15 03:41:37",
+            "level": "INFO",
+            "service": "edu",
+            "message": "B.Tech Computer Science and Engineering, Sister Nivedita University, Kolkata, 2023-2027, cgpa=8.13"
+          },
+          {
+            "time": "2026-12-15 03:41:38",
+            "level": "INFO",
+            "service": "community",
+            "message": "Development Lead and Mentor at LNC Network, leading an 18-member open-source developer community"
+          },
+          {
+            "time": "2026-12-15 03:41:40",
+            "level": "INFO",
+            "service": "research",
+            "message": "Research Intern at IISER Kolkata, May-August 2025, PyTorch autoencoders for protein molecular dynamics"
+          }
+        ]
+      },
+      {
+        "path": "/var/log/jit/services.log",
+        "records": [
+          {
+            "time": "2026-12-15 03:41:45",
+            "level": "INFO",
+            "service": "xorenai",
+            "message": "Co-Founder and AI Engineer · AI research platform · backend APIs, authentication, chat systems and infrastructure"
+          },
+          {
+            "time": "2026-12-15 03:41:49",
+            "level": "INFO",
+            "service": "dandeliondb",
+            "message": "embedded vector storage engine written in Rust · local-first storage and similarity search for edge devices · status=in progress"
+          },
+          {
+            "time": "2026-12-15 03:41:51",
+            "level": "INFO",
+            "service": "cartography",
+            "message": "semantic retrieval and vector search project · BGE-based retrieval"
+          },
+          {
+            "time": "2026-12-15 03:41:54",
+            "level": "INFO",
+            "service": "c-server",
+            "message": "handwritten C++ webserver on Windows · status=running"
+          },
+          {
+            "time": "2026-12-15 03:41:57",
+            "level": "DEBUG",
+            "service": "slm",
+            "message": "small language model trained from scratch on personal GPU · experimentation ongoing"
+          },
+          {
+            "time": "2026-12-15 03:42:01",
+            "level": "DEBUG",
+            "service": "life.ts",
+            "message": "Conway's Game of Life · self-reseeding simulation without visual jumps"
+          },
+          {
+            "time": "2026-12-15 03:42:03",
+            "level": "INFO",
+            "service": "ancient-scripts",
+            "message": "computational decipherment of ancient scripts · glyph analysis and representation learning"
+          }
+        ]
+      },
+      {
+        "path": "/var/log/jit/hiring.log",
+        "records": [
+          {
+            "time": "2026-12-15 03:42:06",
+            "level": "INFO",
+            "service": "job-search",
+            "message": "open to software engineering roles · backend, systems engineering and AI infrastructure"
+          },
+          {
+            "time": "2026-12-15 03:42:10",
+            "level": "INFO",
+            "service": "availability",
+            "message": "B.Tech CSE graduation 2027 · open to opportunities across India"
+          },
+          {
+            "time": "2026-12-15 03:42:15",
+            "level": "INFO",
+            "service": "email",
+            "message": "jit.nathdeb@gmail.com"
+          },
+          {
+            "time": "2026-12-15 03:42:16",
+            "level": "INFO",
+            "service": "github",
+            "message": "github.com/Jit-nath"
+          },
+          {
+            "time": "2026-12-15 03:42:17",
+            "level": "INFO",
+            "service": "linkedin",
+            "message": "linkedin.com/in/jit-deb-nath/"
+          },
+          {
+            "time": "2026-12-15 03:42:18",
+            "level": "INFO",
+            "service": "twitter",
+            "message": "x.com/Jit_Deb_Nath_"
+          },
+          {
+            "time": "2026-12-15 03:42:19",
+            "level": "INFO",
+            "service": "devto",
+            "message": "dev.to/jit_wires"
+          }
+        ]
+      }
+    ]
+,
   "profile": {
-    "sectionHeaders": ["PROFILE", "SELECTED EXPERIENCE", "TOOLS", "OPEN CHANNELS"],
+    "sectionHeaders": ["PROFILE", "FOCUS", "EDUCATION", "EXPERIENCE", "COMMUNITY", "PROJECTS", "CURRENTLY", "SELECTED EXPERIENCE", "TOOLS", "OPEN CHANNELS"],
     "sections": {
       "resume": {
         "eyebrow": "FILE  /  resume.txt",
         "title": "The short version",
         "lines": [
-          "JIT  /  BACKEND ENGINEER",
+          "JIT DEBNATH  /  BACKEND & AI ENGINEER",
           "",
           "FOCUS",
-          "Retrieval · vector search · infrastructure · AI backends",
+          "Backend systems · AI infrastructure · retrieval · vector search",
           "",
           "EDUCATION",
-          "B.Tech Computer Science",
+          "B.Tech Computer Science and Engineering",
           "Sister Nivedita University · Kolkata · 2023–2027",
-          "CGPA 8.21",
+          "CGPA 8.13",
+          "",
+          "EXPERIENCE",
+          "Co-Founder & AI Engineer · XorenAI",
+          "Backend APIs, authentication, chat systems, and infrastructure for an AI research platform.",
+          "Research Intern · IISER Kolkata · May–August 2025",
+          "PyTorch autoencoders for protein molecular dynamics.",
           "",
           "COMMUNITY",
-          "Development Lead · LNC Network",
+          "Development Lead & Mentor · LNC Network",
           "Leading an 18-member open-source developer community.",
           "",
-          "SELECTED PROJECTS",
-          "Cartography — semantic retrieval microservice · shipped",
-          "DandelionDB — embedded vector database for edge devices · in progress",
-          "C++ webserver — handwritten, runs on Windows · running",
-          "Small language model — trained from scratch on my GPU",
-          "Game of Life — reseeds without visual jumps",
+          "PROJECTS",
+          "DandelionDB — Rust vector storage for local-first edge devices · in progress",
+          "Cartography — semantic retrieval and BGE-based vector search",
+          "C++ webserver — handwritten, runs on Windows",
+          "Small language model — trained from scratch on my own GPU",
+          "Conway's Game of Life — self-reseeding, without visual jumps",
+          "Ancient scripts — glyph analysis and representation learning",
           "",
           "CURRENTLY",
-          "Open to software engineering roles. Preparing DSA, systems, and backend interviews.",
-          "Graduating in 2027; available sooner for the right team."
+          "Open to software engineering roles across India.",
+          "Graduating in 2027. Focused on backend, systems, and AI infrastructure."
         ]
       },
       "contact": {
-        "eyebrow": "FILE  /  contact.txt",
+        "eyebrow": "FILE / contact.txt",
         "title": "Leave a signal",
         "lines": [
           "OPEN CHANNELS",
           "",
-          "EMAIL      you@example.com",
-          "GITHUB     github.com/yourname",
-          "LINKEDIN   linkedin.com/in/yourname",
+          "EMAIL      jit.nathdeb@gmail.com",
+          "GITHUB     github.com/Jit-nath",
+          "LINKEDIN   linkedin.com/in/jit-deb-nath/",
+          "X          x.com/Jit_Deb_Nath_",
+          "DEV        dev.to/jit_wires",
           "",
-          "Open to software engineering roles.",
-          "Graduating in 2027; can start sooner for the right team."
+          "Interested in:",
+          "Software Engineering · Backend Engineering",
+          "AI Infrastructure · Systems Engineering",
+          "",
+          "B.Tech CSE · Graduation 2027",
+          "Open to opportunities across India."
         ]
       },
       "about": {
         "eyebrow": "FILE  /  about.txt",
         "title": "A person, in brief",
         "lines": [
-          "Hey, I'm Jit.",
+          "Hey, I'm Jit Debnath.",
           "",
-          "I'm a backend engineer focused on retrieval, vector search, infrastructure, and AI systems.",
+          "I'm a backend and AI engineer focused on backend systems, AI infrastructure, retrieval, and vector search.",
           "",
-          "I lead development at LNC Network, an 18-member open-source developer community.",
+          "I'm a Co-Founder and AI Engineer at XorenAI, building backend APIs, authentication, chat systems, and infrastructure for an AI research platform.",
           "",
-          "I like building the underlying systems myself: from semantic retrieval and embedded vector databases to a webserver in C++ and a small language model trained on my own GPU.",
+          "I also lead and mentor an 18-member open-source developer community at LNC Network. In 2025, I researched protein molecular dynamics with PyTorch autoencoders at IISER Kolkata.",
           "",
-          "B.Tech Computer Science · Sister Nivedita University, Kolkata · 2023–2027 · CGPA 8.21"
+          "My projects span Rust vector storage, BGE-based semantic retrieval, a handwritten C++ webserver, a small language model, and computational decipherment of ancient scripts.",
+          "",
+          "B.Tech Computer Science and Engineering · Sister Nivedita University, Kolkata · 2023–2027 · CGPA 8.13"
         ]
       }
     }
