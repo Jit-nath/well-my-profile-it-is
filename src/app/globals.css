@@ -331,6 +331,7 @@ html, body, .page-shell { background-color: #080605; color: #ffc27a; }
 .output-line.success { color: #ffc06b; }
 .output-line.command { color: #ffe0ad; }
 .output-line.headline { min-height: 0; margin: 2px 0; color: #ffe4ad; font: 500 clamp(6px, 1vw, 11px)/1.08 var(--mono); white-space: pre; text-shadow: 0 0 9px rgba(255,154,67,.54); }
+.output-line { display: block; width: 100%; margin-block: .16em; white-space: pre-wrap; }
 .tab { min-width: 120px; padding: 0; }
 .tab-select { min-width: 0; flex: 1; display: flex; align-items: center; gap: 7px; padding: 0 0 0 10px; color: inherit; background: transparent; border: 0; font: inherit; text-align: left; cursor: pointer; white-space: nowrap; }
 .tab-select span { overflow: hidden; text-overflow: ellipsis; }
