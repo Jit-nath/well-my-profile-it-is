@@ -22,14 +22,44 @@ const asciiHeading = Array.from({ length: 5 }, (_, row) =>
   ["HELLO", "VISITOR"].map((word) => [...word].map((letter) => glyphs[letter][row]).join(" ")).join("       "),
 );
 
-const lifeLog = [
-  "2024-08  [learning]    Started building little things for the web; kept the first ugly versions.",
-  "2025-01  [work]        Joined a small team and learned that shipping beats polishing forever.",
-  "2025-06  [milestone]   Built a side project from a notebook sketch to a working product.",
-  "2025-11  [learning]    Got curious about AI, interfaces, and the parts between the two.",
-  "2026-03  [life]        Made more room for people, long walks, and offline weekends.",
-  "2026-09  [now]         Still experimenting. The best work usually starts with a question.",
+type LogRecord = { time: string; level: "INFO" | "WARN" | "DEBUG" | "ERROR"; service: string; message: string };
+const logFiles: { path: string; records: LogRecord[] }[] = [
+  { path: "/var/log/jit/boot.log", records: [
+    { time: "2026-12-15 03:41:14", level: "INFO", service: "kernel", message: "booting jit.dev v4 (final-year build), 4th year of 4" },
+    { time: "2026-12-15 03:41:21", level: "INFO", service: "net", message: "listening on :443, all systems nominal" },
+    { time: "2026-12-15 03:41:26", level: "WARN", service: "sleep", message: "resource below threshold, continuing anyway" },
+  ]},
+  { path: "/var/log/jit/whoami.log", records: [
+    { time: "2026-12-15 03:41:33", level: "INFO", service: "profile", message: "name=Jit role=backend engineer focus=retrieval, vector search, infra" },
+    { time: "2026-12-15 03:41:37", level: "INFO", service: "edu", message: "B.Tech Computer Science, Sister Nivedita University, Kolkata, 2023 to 2027, cgpa=8.21" },
+    { time: "2026-12-15 03:41:38", level: "INFO", service: "community", message: "Development Lead at LNC Network, 18-member open-source developer community" },
+  ]},
+  { path: "/var/log/jit/services.log", records: [
+    { time: "2026-12-15 03:41:45", level: "INFO", service: "cartography", message: "semantic retrieval microservice, status=shipped" },
+    { time: "2026-12-15 03:41:49", level: "INFO", service: "dandeliondb", message: "embedded vector database for edge devices, aiming to be the SQLite of vector DBs, status=in progress" },
+    { time: "2026-12-15 03:41:51", level: "INFO", service: "c-server", message: "hand-written C++ webserver on Windows, status=running" },
+    { time: "2026-12-15 03:41:57", level: "DEBUG", service: "slm", message: "small language model trained from scratch on my own GPU, loss still falling" },
+    { time: "2026-12-15 03:42:01", level: "DEBUG", service: "life.ts", message: "Game of Life that reseeds itself instead of dying out, no visual jumps" },
+    { time: "2026-12-15 03:42:03", level: "ERROR", service: "langchain", message: "dependency not found, writing the replacement myself" },
+  ]},
+  { path: "/var/log/jit/hiring.log", records: [
+    { time: "2026-12-15 03:42:06", level: "WARN", service: "job-search", message: "open to software engineering roles, interview prep: DSA, systems, backend" },
+    { time: "2026-12-15 03:42:10", level: "INFO", service: "availability", message: "graduating 2027, can start sooner for the right team" },
+    { time: "2026-12-15 03:42:15", level: "INFO", service: "contact", message: "email=you@example.com github=github.com/yourname linkedin=/in/yourname" },
+  ]},
 ];
+
+function formatRecords(files: typeof logFiles): Line[] {
+  return files.flatMap(({ path, records }) => [
+    { text: `==> ${path} <==`, kind: "accent" as const },
+    ...records.flatMap((record) => [
+      { text: record.time },
+      { text: record.level, kind: record.level === "ERROR" ? "error" as const : record.level === "WARN" ? "muted" as const : "success" as const },
+      { text: record.service, kind: "accent" as const },
+      { text: record.message },
+    ]),
+  ]);
+}
 
 const welcome: Line[] = [
   ...asciiHeading.map((text) => ({ text, kind: "headline" as const })),
@@ -40,33 +70,35 @@ const welcome: Line[] = [
 
 const help = [
   "AVAILABLE COMMANDS",
-  "  help                 show this list",
-  "  view log | log       read the life log",
-  "  grep <word>          find a word in the life log",
-  "  ls                   list this archive's contents",
-  "  whoami               identify the person behind the keys",
-  "  about                a little more about me",
-  "  resume               open the resume tab",
-  "  contact              open the contact tab",
-  "  clear                clear this terminal",
-  "  version              show this machine's version",
+  "  help                        show this list",
+  "  view log | log              read all archive logs",
+  "  grep <word> [file]          search the logs",
+  "  ls                          list log files",
+  "  whoami                      identify the person behind the keys",
+  "  about                       a little more about me",
+  "  resume                      open the resume tab",
+  "  contact                     open the contact tab",
+  "  clear                       clear this terminal",
+  "  version                     show this machine's version",
 ];
 
 const sections: Record<Exclude<TabKind, "terminal">, { eyebrow: string; title: string; lines: string[] }> = {
   resume: { eyebrow: "FILE  /  resume.txt", title: "The short version", lines: [
-    "JITENDRA  /  BUILDER, DESIGN MINDED DEVELOPER",
-    "", "PROFILE", "Curious maker drawn to useful software, clear interfaces, and experiments that make people smile.",
-    "", "SELECTED EXPERIENCE", "2025 — NOW   Independent projects & product work", "               Turning loose ideas into thoughtful web experiences.",
-    "2024 — 2025  Learning by shipping", "               Frontend, design systems, and lots of tiny prototypes.",
-    "", "TOOLS", "React · Next.js · TypeScript · CSS · curiosity", "", "Replace this sample with your real story whenever you are ready.",
+    "JIT  /  BACKEND ENGINEER",
+    "", "FOCUS", "Retrieval · vector search · infrastructure · AI backends",
+    "", "EDUCATION", "B.Tech Computer Science", "Sister Nivedita University · Kolkata · 2023–2027", "CGPA 8.21",
+    "", "COMMUNITY", "Development Lead · LNC Network", "Leading an 18-member open-source developer community.",
+    "", "SELECTED PROJECTS", "Cartography — semantic retrieval microservice · shipped", "DandelionDB — embedded vector database for edge devices · in progress", "C++ webserver — handwritten, runs on Windows · running", "Small language model — trained from scratch on my GPU", "Game of Life — reseeds without visual jumps",
+    "", "CURRENTLY", "Open to software engineering roles. Preparing DSA, systems, and backend interviews.", "Graduating in 2027; available sooner for the right team.",
   ]},
   contact: { eyebrow: "FILE  /  contact.txt", title: "Leave a signal", lines: [
-    "OPEN CHANNELS", "", "EMAIL      hello@example.com", "GITHUB     github.com/your-handle", "LINKEDIN   linkedin.com/in/your-handle", "", "These are sample details. Swap in your own links in Terminal.tsx.", "Good things often start with a simple hello.",
+    "OPEN CHANNELS", "", "EMAIL      you@example.com", "GITHUB     github.com/yourname", "LINKEDIN   linkedin.com/in/yourname", "", "Open to software engineering roles.", "Graduating in 2027; can start sooner for the right team.",
   ]},
   about: { eyebrow: "FILE  /  about.txt", title: "A person, in brief", lines: [
-    "Hey, I'm Jitendra.", "", "I like making things for the internet: useful little tools, playful interfaces, and the occasional unnecessary terminal-themed website.",
-    "", "Away from the screen: long walks, good conversations, and saving links I'll definitely read later.",
-    "", "This is a living archive. More chapters are still being written.",
+    "Hey, I'm Jit.", "", "I'm a backend engineer focused on retrieval, vector search, infrastructure, and AI systems.",
+    "", "I lead development at LNC Network, an 18-member open-source developer community.",
+    "", "I like building the underlying systems myself: from semantic retrieval and embedded vector databases to a webserver in C++ and a small language model trained on my own GPU.",
+    "", "B.Tech Computer Science · Sister Nivedita University, Kolkata · 2023–2027 · CGPA 8.21",
   ]},
 };
 
@@ -83,17 +115,26 @@ function runCommand(raw: string): Line[] {
   if (!trimmed) return [];
   let result: Line[];
   if (normalized === "help") result = help.map((text) => ({ text, kind: "muted" }));
-  else if ((normalized === "view" && args[0]?.toLowerCase() === "log") || normalized === "log") result = [{ text: "LIFE.LOG  /  A FEW THINGS ALONG THE WAY", kind: "accent" }, ...lifeLog.map((text) => ({ text }))];
+  else if ((normalized === "view" && args[0]?.toLowerCase() === "log") || normalized === "log") result = formatRecords(logFiles);
   else if (normalized === "grep") {
-    const needle = trimmed.replace(/^grep\s+/i, "").replace(/\s+life\.log$/i, "").replace(/^(['"])(.*)\1$/, "$2").trim();
+    const searchSource = trimmed.replace(/^grep\s+/i, "").trim();
+    const fileToken = args.at(-1);
+    const fileArg = fileToken?.toLowerCase();
+    const selectedFiles = fileArg ? logFiles.filter(({ path }) => path.endsWith(fileArg)) : [];
+    const hasFileArg = selectedFiles.length > 0;
+    const needleSource = hasFileArg ? searchSource.slice(0, searchSource.toLowerCase().lastIndexOf(fileToken!.toLowerCase())).trim() : searchSource;
+    const needle = needleSource.replace(/^(['"])(.*)\1$/, "$2").trim();
     if (!needle) result = [{ text: "usage: grep <word>   (try: grep learning)", kind: "error" }];
+    else if (fileArg?.endsWith(".log") && !hasFileArg) result = [{ text: `grep: ${fileToken} does not exist in /var/log/jit`, kind: "error" }];
     else {
-      const matches = lifeLog.filter((entry) => entry.toLowerCase().includes(needle.toLowerCase()));
-      result = matches.length ? [{ text: `Found ${matches.length} line${matches.length === 1 ? "" : "s"} matching “${needle}”:`, kind: "muted" }, ...matches.map((text) => ({ text }))] : [{ text: `No lines matched “${needle}”.`, kind: "muted" }];
+      const filesToSearch = hasFileArg ? selectedFiles : logFiles;
+      const matches = filesToSearch.flatMap((file) => [{ ...file, records: file.records.filter((record) => `${record.time} ${record.level} ${record.service} ${record.message}`.toLowerCase().includes(needle.toLowerCase())) }]).filter((file) => file.records.length);
+      const count = matches.reduce((total, file) => total + file.records.length, 0);
+      result = count ? [{ text: `Found ${count} entr${count === 1 ? "y" : "ies"} matching “${needle}”:`, kind: "muted" }, ...formatRecords(matches)] : [{ text: `No log entries matched “${needle}”.`, kind: "muted" }];
     }
   } else if (normalized === "clear" || normalized === "cls") return [{ text: "__CLEAR__" }];
-  else if (normalized === "ls") result = ["about.txt", "contact.txt", "life.log", "resume.txt"].map((text) => ({ text, kind: "accent" }));
-  else if (normalized === "whoami") result = [{ text: "Jitendra — curious human, web maker, work in progress.", kind: "success" }];
+  else if (normalized === "ls") result = logFiles.map(({ path }) => ({ text: path, kind: "accent" }));
+  else if (normalized === "whoami") result = [{ text: "Jit — backend engineer focused on retrieval, vector search, and infrastructure.", kind: "success" }];
   else if (normalized === "about") result = sections.about.lines.map((text) => ({ text }));
   else if (normalized === "resume" || normalized === "contact") result = [{ text: `Opening /${normalized}.txt in a new tab…`, kind: "success" }];
   else if (normalized === "version") result = [{ text: "JIT-OS 1.0.26  /  BUILT WITH NEXT.JS + REACT  /  HUMANWARE INSIDE", kind: "muted" }];
@@ -120,8 +161,15 @@ export default function Terminal() {
   const outputRef = useRef<HTMLDivElement>(null);
   const activeTab = useMemo(() => tabs.find((tab) => tab.id === activeId) ?? tabs[0] ?? makeTab("terminal", "terminal-main"), [tabs, activeId]);
   const input = drafts[activeId] ?? "";
+  const previousOutput = useRef({ id: activeId, count: activeTab.lines.length });
 
-  useEffect(() => { outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior: "smooth" }); }, [activeTab?.lines]);
+  useEffect(() => {
+    const previous = previousOutput.current;
+    if (previous.id === activeId && activeTab.lines.length > previous.count) {
+      outputRef.current?.scrollTo({ top: outputRef.current.scrollHeight, behavior: "smooth" });
+    }
+    previousOutput.current = { id: activeId, count: activeTab.lines.length };
+  }, [activeId, activeTab.lines.length]);
 
   function openTab(kind: TabKind) {
     const existing = tabs.find((tab) => tab.kind === kind);
