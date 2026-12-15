@@ -338,6 +338,7 @@ html, body, .page-shell { background-color: #080605; color: #ffc27a; }
 .tab-select span { overflow: hidden; text-overflow: ellipsis; }
 .tab-close { padding: 0; border: 0; background: transparent; cursor: pointer; }
 .command-form, .command-form input { color: #ffd08c; }
+.command-form input::placeholder { color: #a75b32; opacity: .85; }
 .prompt { color: #ff9144; }
 .command-form input { caret-color: #fff0bd; }
 .file-content { color: #ffb66a; }
