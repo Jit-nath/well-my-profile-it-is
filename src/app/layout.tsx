@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import copy from "../../content/site-copy.json";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jitendra.exe — Personal archive",
-  description: "A small life archive, served from a very old computer.",
+  title: copy.metadata.title,
+  description: copy.metadata.description,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

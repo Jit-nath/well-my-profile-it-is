@@ -1,115 +1,51 @@
 "use client";
 
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
+import copy from "../../content/site-copy.json";
 
 type TabKind = "terminal" | "resume" | "contact" | "about";
 type Line = { text: string; kind?: "command" | "muted" | "accent" | "error" | "success" | "headline" | "log-entry" | "log-entry error" | "log-entry muted" };
 type Tab = { id: string; title: string; kind: TabKind; lines: Line[] };
 
-const glyphs: Record<string, string[]> = {
-  H: ["#   #", "#   #", "#####", "#   #", "#   #"],
-  E: ["#####", "#    ", "#### ", "#    ", "#####"],
-  L: ["#    ", "#    ", "#    ", "#    ", "#####"],
-  O: ["#####", "#   #", "#   #", "#   #", "#####"],
-  V: ["#   #", "#   #", "#   #", " # # ", "  #  "],
-  I: ["#####", "  #  ", "  #  ", "  #  ", "#####"],
-  S: ["#####", "#    ", "#####", "    #", "#####"],
-  T: ["#####", "  #  ", "  #  ", "  #  ", "  #  "],
-  R: ["#### ", "#   #", "#### ", "#  # ", "#   #"],
-};
-
+type LogRecord = { time: string; level: string; service: string; message: string };
+type LogFile = { path: string; records: LogRecord[] };
+type ProfileSection = { eyebrow: string; title: string; lines: string[] };
+const logFiles: LogFile[] = copy.logFiles;
+const sectionHeaders = new Set<string>(copy.profile.sectionHeaders);
 const asciiHeading = Array.from({ length: 5 }, (_, row) =>
-  ["HELLO", "VISITOR"].map((word) => [...word].map((letter) => glyphs[letter][row]).join(" ")).join("       "),
+  copy.welcome.artWords.map((word) => [...word].map((letter) => copy.welcome.glyphs[letter as keyof typeof copy.welcome.glyphs][row]).join(" ")).join(copy.welcome.artGap),
 );
-
-type LogRecord = { time: string; level: "INFO" | "WARN" | "DEBUG" | "ERROR"; service: string; message: string };
-const logFiles: { path: string; records: LogRecord[] }[] = [
-  { path: "/var/log/jit/boot.log", records: [
-    { time: "2026-12-15 03:41:14", level: "INFO", service: "kernel", message: "booting jit.dev v4 (final-year build), 4th year of 4" },
-    { time: "2026-12-15 03:41:21", level: "INFO", service: "net", message: "listening on :443, all systems nominal" },
-    { time: "2026-12-15 03:41:26", level: "WARN", service: "sleep", message: "resource below threshold, continuing anyway" },
-  ]},
-  { path: "/var/log/jit/whoami.log", records: [
-    { time: "2026-12-15 03:41:33", level: "INFO", service: "profile", message: "name=Jit\nrole=backend engineer\nfocus=retrieval, vector search, infra" },
-    { time: "2026-12-15 03:41:37", level: "INFO", service: "edu", message: "B.Tech Computer Science\nSister Nivedita University, Kolkata\n2023 to 2027\ncgpa=8.21" },
-    { time: "2026-12-15 03:41:38", level: "INFO", service: "community", message: "Development Lead at LNC Network\n18-member open-source developer community" },
-  ]},
-  { path: "/var/log/jit/services.log", records: [
-    { time: "2026-12-15 03:41:45", level: "INFO", service: "cartography", message: "semantic retrieval microservice\nstatus=shipped" },
-    { time: "2026-12-15 03:41:49", level: "INFO", service: "dandeliondb", message: "embedded vector database for edge devices\naiming to be the SQLite of vector DBs\nstatus=in progress" },
-    { time: "2026-12-15 03:41:51", level: "INFO", service: "c-server", message: "hand-written C++ webserver on Windows\nstatus=running" },
-    { time: "2026-12-15 03:41:57", level: "DEBUG", service: "slm", message: "small language model trained from scratch on my own GPU\nloss still falling" },
-    { time: "2026-12-15 03:42:01", level: "DEBUG", service: "life.ts", message: "Game of Life that reseeds itself instead of dying out\nno visual jumps" },
-    { time: "2026-12-15 03:42:03", level: "ERROR", service: "langchain", message: "dependency not found\nwriting the replacement myself" },
-  ]},
-  { path: "/var/log/jit/hiring.log", records: [
-    { time: "2026-12-15 03:42:06", level: "WARN", service: "job-search", message: "open to software engineering roles\ninterview prep: DSA, systems, backend" },
-    { time: "2026-12-15 03:42:10", level: "INFO", service: "availability", message: "graduating 2027\ncan start sooner for the right team" },
-    { time: "2026-12-15 03:42:15", level: "INFO", service: "contact", message: "email=you@example.com\ngithub=github.com/yourname\nlinkedin=/in/yourname" },
-  ]},
-];
-
-function formatRecords(files: typeof logFiles): Line[] {
-  return files.flatMap(({ records }) => records.map((record) => ({
-      text: `${record.time}  ${record.level.padEnd(5)}  ${record.service.padEnd(12)}  ${record.message.replace(/\s*\n\s*/g, " · ")}`,
-      kind: record.level === "ERROR" ? "log-entry error" as const : record.level === "WARN" ? "log-entry muted" as const : "log-entry" as const,
-    })));
-}
-
 const welcome: Line[] = [
   ...asciiHeading.map((text) => ({ text, kind: "headline" as const })),
   { text: "" },
-  { text: "I build AI backends and scalable systems. Type `help` to see what's running.", kind: "success" },
+  { text: copy.welcome.intro, kind: "success" },
   { text: "" },
 ];
 
-const help = [
-  "AVAILABLE COMMANDS",
-  "  help                        show this list",
-  "  view log | log              read all archive logs",
-  "  grep <word> [file]          search the logs",
-  "  ls                          list log files",
-  "  whoami                      identify the person behind the keys",
-  "  about                       a little more about me",
-  "  resume                      open the resume tab",
-  "  contact                     open the contact tab",
-  "  clear                       clear this terminal",
-  "  version                     show this machine's version",
-];
+function formatRecords(files: LogFile[]): Line[] {
+  return files.flatMap(({ records }) => records.map((record) => ({
+    text: `${record.time}  ${record.level.padEnd(5)}  ${record.service.padEnd(12)}  ${record.message.replace(/\s*\n\s*/g, " · ")}`,
+    kind: record.level === "ERROR" ? "log-entry error" as const : record.level === "WARN" ? "log-entry muted" as const : "log-entry" as const,
+  })));
+}
 
-const sections: Record<Exclude<TabKind, "terminal">, { eyebrow: string; title: string; lines: string[] }> = {
-  resume: { eyebrow: "FILE  /  resume.txt", title: "The short version", lines: [
-    "JIT  /  BACKEND ENGINEER",
-    "", "FOCUS", "Retrieval · vector search · infrastructure · AI backends",
-    "", "EDUCATION", "B.Tech Computer Science", "Sister Nivedita University · Kolkata · 2023–2027", "CGPA 8.21",
-    "", "COMMUNITY", "Development Lead · LNC Network", "Leading an 18-member open-source developer community.",
-    "", "SELECTED PROJECTS", "Cartography — semantic retrieval microservice · shipped", "DandelionDB — embedded vector database for edge devices · in progress", "C++ webserver — handwritten, runs on Windows · running", "Small language model — trained from scratch on my GPU", "Game of Life — reseeds without visual jumps",
-    "", "CURRENTLY", "Open to software engineering roles. Preparing DSA, systems, and backend interviews.", "Graduating in 2027; available sooner for the right team.",
-  ]},
-  contact: { eyebrow: "FILE  /  contact.txt", title: "Leave a signal", lines: [
-    "OPEN CHANNELS", "", "EMAIL      you@example.com", "GITHUB     github.com/yourname", "LINKEDIN   linkedin.com/in/yourname", "", "Open to software engineering roles.", "Graduating in 2027; can start sooner for the right team.",
-  ]},
-  about: { eyebrow: "FILE  /  about.txt", title: "A person, in brief", lines: [
-    "Hey, I'm Jit.", "", "I'm a backend engineer focused on retrieval, vector search, infrastructure, and AI systems.",
-    "", "I lead development at LNC Network, an 18-member open-source developer community.",
-    "", "I like building the underlying systems myself: from semantic retrieval and embedded vector databases to a webserver in C++ and a small language model trained on my own GPU.",
-    "", "B.Tech Computer Science · Sister Nivedita University, Kolkata · 2023–2027 · CGPA 8.21",
-  ]},
-};
+function fill(template: string, values: Record<string, string>) {
+  return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? "");
+}
 
 function makeTab(kind: TabKind, id = `${kind}-${Date.now()}`): Tab {
-  if (kind === "terminal") return { id, title: "~/home", kind, lines: [...welcome, ...runCommand("view log | log")] };
-  return { id, title: `/${kind}.txt`, kind, lines: [] };
+  if (kind === "terminal") return { id, title: copy.terminal.tabTitles.terminal, kind, lines: [...welcome, ...runCommand(copy.terminal.startupCommand)] };
+  return { id, title: copy.terminal.tabTitles[kind], kind, lines: [] };
 }
 
 function runCommand(raw: string): Line[] {
   const trimmed = raw.trim();
   const [command = "", ...args] = trimmed.split(/\s+/);
   const normalized = command.toLowerCase();
-  const cmdLine: Line = { text: `visitor@JitNath:~$ ${trimmed}`, kind: "command" };
+  const cmdLine: Line = { text: `${copy.terminal.prompt} ${trimmed}`, kind: "command" };
   if (!trimmed) return [];
   let result: Line[];
-  if (normalized === "help") result = help.map((text) => ({ text, kind: "muted" }));
+  if (normalized === "help") result = copy.commands.help.map((text) => ({ text, kind: "muted" }));
   else if ((normalized === "view" && args[0]?.toLowerCase() === "log") || normalized === "log") result = formatRecords(logFiles);
   else if (normalized === "grep") {
     const searchSource = trimmed.replace(/^grep\s+/i, "").trim();
@@ -119,21 +55,21 @@ function runCommand(raw: string): Line[] {
     const hasFileArg = selectedFiles.length > 0;
     const needleSource = hasFileArg ? searchSource.slice(0, searchSource.toLowerCase().lastIndexOf(fileToken!.toLowerCase())).trim() : searchSource;
     const needle = needleSource.replace(/^(['"])(.*)\1$/, "$2").trim();
-    if (!needle) result = [{ text: "usage: grep <word>   (try: grep learning)", kind: "error" }];
-    else if (fileArg?.endsWith(".log") && !hasFileArg) result = [{ text: `grep: ${fileToken} does not exist in /var/log/jit`, kind: "error" }];
+    if (!needle) result = [{ text: copy.commands.grepUsage, kind: "error" }];
+    else if (fileArg?.endsWith(".log") && !hasFileArg) result = [{ text: fill(copy.commands.grepNotFound, { file: fileToken ?? "" }), kind: "error" }];
     else {
       const filesToSearch = hasFileArg ? selectedFiles : logFiles;
       const matches = filesToSearch.flatMap((file) => [{ ...file, records: file.records.filter((record) => `${record.time} ${record.level} ${record.service} ${record.message}`.toLowerCase().includes(needle.toLowerCase())) }]).filter((file) => file.records.length);
       const count = matches.reduce((total, file) => total + file.records.length, 0);
-      result = count ? [{ text: `Found ${count} entr${count === 1 ? "y" : "ies"} matching “${needle}”:`, kind: "muted" }, ...formatRecords(matches)] : [{ text: `No log entries matched “${needle}”.`, kind: "muted" }];
+      result = count ? [{ text: fill(copy.commands.grepFound, { count: String(count), needle }), kind: "muted" }, ...formatRecords(matches)] : [{ text: fill(copy.commands.grepNoMatches, { needle }), kind: "muted" }];
     }
   } else if (normalized === "clear" || normalized === "cls") return [{ text: "__CLEAR__" }];
   else if (normalized === "ls") result = logFiles.map(({ path }) => ({ text: path, kind: "accent" }));
-  else if (normalized === "whoami") result = [{ text: "Jit — backend engineer focused on retrieval, vector search, and infrastructure.", kind: "success" }];
-  else if (normalized === "about") result = sections.about.lines.map((text) => ({ text }));
-  else if (normalized === "resume" || normalized === "contact") result = [{ text: `Opening /${normalized}.txt in a new tab…`, kind: "success" }];
-  else if (normalized === "version") result = [{ text: "JIT-OS 1.0.26  /  BUILT WITH NEXT.JS + REACT  /  HUMANWARE INSIDE", kind: "muted" }];
-  else result = [{ text: `command not found: ${command}. Try “help” to see what works here.`, kind: "error" }];
+  else if (normalized === "whoami") result = [{ text: copy.commands.whoami, kind: "success" }];
+  else if (normalized === "about") result = copy.profile.sections.about.lines.map((text) => ({ text }));
+  else if (normalized === "resume" || normalized === "contact") result = [{ text: fill(copy.commands.openTab, { tab: copy.terminal.tabTitles[normalized] }), kind: "success" }];
+  else if (normalized === "version") result = [{ text: copy.commands.version, kind: "muted" }];
+  else result = [{ text: fill(copy.commands.unknown, { command }), kind: "error" }];
   return [cmdLine, ...result];
 }
 
@@ -201,28 +137,29 @@ export default function Terminal() {
   }
 
   const isTerminal = activeTab.kind === "terminal";
+  const activeSection: ProfileSection | null = activeTab.kind === "terminal" ? null : copy.profile.sections[activeTab.kind];
 
   return <div className="scene">
     <div className="scene-grid" aria-hidden="true" />
-    <section id="home" className="workbench" aria-label="Personal archive terminal">
+    <section id="home" className="workbench" aria-label={copy.terminal.pageLabel}>
       <div className="monitor">
         <div className="screen-bezel">
           <div className="screen">
             <div className="screen-glass" aria-hidden="true" />
             <>
-              <nav className="tab-bar" aria-label="Open terminals">
+              <nav className="tab-bar" aria-label={copy.terminal.tabsLabel}>
                 <div className="tab-list">{tabs.map((tab) => <div key={tab.id} className={`tab ${tab.id === activeId ? "active" : ""}`}>
-                  <button className="tab-select" onClick={() => setActiveId(tab.id)} aria-current={tab.id === activeId ? "page" : undefined}><Icon name={tab.kind === "terminal" ? "terminal" : "file"} /><span>{tab.title}</span></button>{tabs.length > 1 && <button type="button" className="tab-close" aria-label={`Close ${tab.title}`} onClick={() => closeTab(tab.id)}><Icon name="close" /></button>}
+                  <button className="tab-select" onClick={() => setActiveId(tab.id)} aria-current={tab.id === activeId ? "page" : undefined}><Icon name={tab.kind === "terminal" ? "terminal" : "file"} /><span>{tab.title}</span></button>{tabs.length > 1 && <button type="button" className="tab-close" aria-label={fill(copy.terminal.closeTabLabel, { tab: tab.title })} onClick={() => closeTab(tab.id)}><Icon name="close" /></button>}
                 </div>)}</div>
-                <div className="add-wrap"><button className={`add-tab ${menuOpen ? "selected" : ""}`} aria-label="Open a new tab" aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><Icon name="plus" /></button>
-                  {menuOpen && <div className="add-menu"><div className="menu-heading">OPEN A FILE</div>{(["resume", "contact", "about"] as const).map((kind) => <button key={kind} onClick={() => openTab(kind)}><Icon name="file" /><span>/{kind}.txt</span><span className="menu-arrow">↗</span></button>)}<div className="menu-foot">A NEW WINDOW INTO THE ARCHIVE</div></div>}
+                <div className="add-wrap"><button className={`add-tab ${menuOpen ? "selected" : ""}`} aria-label={copy.terminal.newTabLabel} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}><Icon name="plus" /></button>
+                  {menuOpen && <div className="add-menu"><div className="menu-heading">{copy.terminal.menu.openFile}</div>{(["resume", "contact", "about"] as const).map((kind) => <button key={kind} onClick={() => openTab(kind)}><Icon name="file" /><span>{copy.terminal.tabTitles[kind]}</span><span className="menu-arrow">↗</span></button>)}<div className="menu-foot">{copy.terminal.menu.footer}</div></div>}
                 </div>
                 <div className="tab-spacer" />
               </nav>
               <div className={`terminal-body ${isTerminal ? "" : "file-view"}`} ref={outputRef} onClick={() => inputRef.current?.focus()}>
                 {activeTab.kind === "terminal" ? <div className="output-lines" aria-live="polite">{activeTab.lines.map((line, index) => <div className={`output-line ${line.kind ?? ""}`} key={`${index}-${line.text}`}>{line.text || "\u00a0"}</div>)}
-                  <form className="command-form" onSubmit={submit}><label htmlFor="terminal-input" className="prompt">visitor@JitNath:~$</label><input id="terminal-input" ref={inputRef} value={input} placeholder="try whoami / resume / contact" onChange={(event) => setDrafts((current) => ({ ...current, [activeId]: event.target.value }))} onKeyDown={handleKey} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label="Enter a terminal command" /></form>
-                </div> : <article className="file-content"><div className="file-eyebrow"><span>{sections[activeTab.kind].eyebrow}</span><span>READ ONLY <i>·</i> UTF-8</span></div><h1>{sections[activeTab.kind].title}</h1><div className="file-rule" />{sections[activeTab.kind].lines.map((line, index) => <p key={index} className={line === "" ? "file-space" : /^(PROFILE|SELECTED EXPERIENCE|TOOLS|OPEN CHANNELS)$/.test(line) ? "file-section" : ""}>{line || "\u00a0"}</p>)}</article>}
+                  <form className="command-form" onSubmit={submit}><label htmlFor="terminal-input" className="prompt">{copy.terminal.prompt}</label><input id="terminal-input" ref={inputRef} value={input} placeholder={copy.terminal.inputPlaceholder} onChange={(event) => setDrafts((current) => ({ ...current, [activeId]: event.target.value }))} onKeyDown={handleKey} autoComplete="off" autoCapitalize="off" spellCheck={false} aria-label={copy.terminal.inputLabel} /></form>
+                </div> : activeSection && <article className="file-content"><div className="file-eyebrow"><span>{activeSection.eyebrow}</span><span>{copy.fileViewer.readOnly} <i>·</i> {copy.fileViewer.encoding}</span></div><h1>{activeSection.title}</h1><div className="file-rule" />{activeSection.lines.map((line, index) => <p key={index} className={line === "" ? "file-space" : sectionHeaders.has(line) ? "file-section" : ""}>{line || "\u00a0"}</p>)}</article>}
               </div>
             </>
           </div>

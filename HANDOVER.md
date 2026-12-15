@@ -6,9 +6,10 @@ This is a personal portfolio site designed as a full-page, polished vintage term
 
 ## Start here
 
-- `src/components/Terminal.tsx` contains the command interpreter, profile data, structured `/var/log/jit` records, tab behavior, and terminal UI.
+- `content/site-copy.json` is the source of truth for visible website text: metadata, prompt, menu labels, ASCII glyphs, help/errors, logs, and profile sections. Edit this file to change the site's words and personal details.
+- `src/components/Terminal.tsx` contains command parsing, log filtering/formatting, tab behavior, and terminal UI. It reads its copy from `content/site-copy.json`.
 - `src/app/globals.css` contains the visual system: near-black full-page terminal, layered orange phosphor text, scanlines, tab styling, and responsive rules.
-- `src/app/page.tsx` mounts the terminal. `src/app/layout.tsx` contains document metadata and global styles.
+- `src/app/page.tsx` mounts the terminal. `src/app/layout.tsx` reads document metadata from the copy file and loads global styles.
 - `package.json` contains the app scripts and pinned Next.js / React dependencies.
 
 Run `npm install`, then `npm run dev` to start locally. Use `npm run build` to create a production build.
@@ -19,11 +20,11 @@ Supported commands: `help`, `view log` (also runs on startup), `log`, `grep <wor
 
 ## Personalization
 
-Edit `logFiles`, the welcome text, and the Resume, Contact, and About data in `Terminal.tsx` when profile information changes. Contact details are currently the values supplied in the hiring log. Update page metadata in `src/app/layout.tsx` as needed.
+Edit `content/site-copy.json` to update profile details, contact links, logs, command help/responses, or page metadata. The website imports this JSON at build time, so reload the dev server/page after editing to see changes.
 
 ## Notes for future changes
 
 - Keep the command parser allow-listed; commands are simulated and should never execute arbitrary shell input.
 - The terminal output is intentionally in-memory; refresh resets sessions.
 - Fonts currently load from Google Fonts in the CSS import. If external font requests are undesirable for deployment, bundle equivalent fonts locally and remove that import.
-- The ASCII “Hello Visitor” banner is generated from 5-column glyphs. Check it at narrow viewport widths if editing the glyph patterns or spacing.
+- The ASCII “Hello Visitor” banner is generated from the glyph patterns in `content/site-copy.json`. Check it at narrow viewport widths if editing the patterns or spacing.

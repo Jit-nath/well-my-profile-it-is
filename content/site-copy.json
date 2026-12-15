@@ -1,0 +1,170 @@
+{
+  "metadata": {
+    "title": "Jitendra — Personal Archive Terminal",
+    "description": "Jitendra's personal archive, served from a terminal."
+  },
+  "terminal": {
+    "prompt": "visitor@JitNath:~$",
+    "inputPlaceholder": "try whoami / resume / contact",
+    "inputLabel": "Enter a terminal command",
+    "newTabLabel": "Open a new tab",
+    "closeTabLabel": "Close {tab}",
+    "pageLabel": "Personal archive terminal",
+    "tabsLabel": "Open terminals",
+    "tabTitles": {
+      "terminal": "~/home",
+      "resume": "/resume.txt",
+      "contact": "/contact.txt",
+      "about": "/about.txt"
+    },
+    "menu": {
+      "openFile": "OPEN A FILE",
+      "footer": "A NEW WINDOW INTO THE ARCHIVE"
+    },
+    "startupCommand": "view log | log"
+  },
+  "welcome": {
+    "artWords": ["HELLO", "VISITOR"],
+    "artGap": "       ",
+    "glyphs": {
+      "H": ["#   #", "#   #", "#####", "#   #", "#   #"],
+      "E": ["#####", "#    ", "#### ", "#    ", "#####"],
+      "L": ["#    ", "#    ", "#    ", "#    ", "#####"],
+      "O": ["#####", "#   #", "#   #", "#   #", "#####"],
+      "V": ["#   #", "#   #", "#   #", " # # ", "  #  "],
+      "I": ["#####", "  #  ", "  #  ", "  #  ", "#####"],
+      "S": ["#####", "#    ", "#####", "    #", "#####"],
+      "T": ["#####", "  #  ", "  #  ", "  #  ", "  #  "],
+      "R": ["#### ", "#   #", "#### ", "#  # ", "#   #"]
+    },
+    "intro": "I build AI backends and scalable systems. Type `help` to see what's running."
+  },
+  "commands": {
+    "help": [
+      "AVAILABLE COMMANDS",
+      "  help                        show this list",
+      "  view log | log              read all archive logs",
+      "  grep <word> [file]          search the logs",
+      "  ls                          list log files",
+      "  whoami                      identify the person behind the keys",
+      "  about                       a little more about me",
+      "  resume                      open the resume tab",
+      "  contact                     open the contact tab",
+      "  clear                       clear this terminal",
+      "  version                     show this machine's version"
+    ],
+    "grepUsage": "usage: grep <word> [file]   (try: grep retrieval)",
+    "grepFound": "Found {count} matching entries for “{needle}”:",
+    "grepNoMatches": "No log entries matched “{needle}”.",
+    "grepNotFound": "grep: {file} does not exist in /var/log/jit",
+    "whoami": "Jit — backend engineer focused on retrieval, vector search, and infrastructure.",
+    "openTab": "Opening {tab} in a new tab…",
+    "version": "JIT-OS 1.0.26  /  BUILT WITH NEXT.JS + REACT  /  HUMANWARE INSIDE",
+    "unknown": "command not found: {command}. Try “help” to see what works here."
+  },
+  "logFiles": [
+    {
+      "path": "/var/log/jit/boot.log",
+      "records": [
+        { "time": "2026-12-15 03:41:14", "level": "INFO", "service": "kernel", "message": "booting jit.dev v4 (final-year build), 4th year of 4" },
+        { "time": "2026-12-15 03:41:21", "level": "INFO", "service": "net", "message": "listening on :443, all systems nominal" },
+        { "time": "2026-12-15 03:41:26", "level": "WARN", "service": "sleep", "message": "resource below threshold, continuing anyway" }
+      ]
+    },
+    {
+      "path": "/var/log/jit/whoami.log",
+      "records": [
+        { "time": "2026-12-15 03:41:33", "level": "INFO", "service": "profile", "message": "name=Jit role=backend engineer focus=retrieval, vector search, infra" },
+        { "time": "2026-12-15 03:41:37", "level": "INFO", "service": "edu", "message": "B.Tech Computer Science, Sister Nivedita University, Kolkata, 2023 to 2027, cgpa=8.21" },
+        { "time": "2026-12-15 03:41:38", "level": "INFO", "service": "community", "message": "Development Lead at LNC Network, 18-member open-source developer community" }
+      ]
+    },
+    {
+      "path": "/var/log/jit/services.log",
+      "records": [
+        { "time": "2026-12-15 03:41:45", "level": "INFO", "service": "cartography", "message": "semantic retrieval microservice · status=shipped" },
+        { "time": "2026-12-15 03:41:49", "level": "INFO", "service": "dandeliondb", "message": "embedded vector database for edge devices · aiming to be the SQLite of vector DBs · status=in progress" },
+        { "time": "2026-12-15 03:41:51", "level": "INFO", "service": "c-server", "message": "hand-written C++ webserver on Windows · status=running" },
+        { "time": "2026-12-15 03:41:57", "level": "DEBUG", "service": "slm", "message": "small language model trained from scratch on my own GPU · loss still falling" },
+        { "time": "2026-12-15 03:42:01", "level": "DEBUG", "service": "life.ts", "message": "Game of Life that reseeds itself instead of dying out · no visual jumps" },
+        { "time": "2026-12-15 03:42:03", "level": "ERROR", "service": "langchain", "message": "dependency not found · writing the replacement myself" }
+      ]
+    },
+    {
+      "path": "/var/log/jit/hiring.log",
+      "records": [
+        { "time": "2026-12-15 03:42:06", "level": "WARN", "service": "job-search", "message": "open to software engineering roles · interview prep: DSA, systems, backend" },
+        { "time": "2026-12-15 03:42:10", "level": "INFO", "service": "availability", "message": "graduating 2027 · can start sooner for the right team" },
+        { "time": "2026-12-15 03:42:15", "level": "INFO", "service": "contact", "message": "email=you@example.com · github=github.com/yourname · linkedin=/in/yourname" }
+      ]
+    }
+  ],
+  "profile": {
+    "sectionHeaders": ["PROFILE", "SELECTED EXPERIENCE", "TOOLS", "OPEN CHANNELS"],
+    "sections": {
+      "resume": {
+        "eyebrow": "FILE  /  resume.txt",
+        "title": "The short version",
+        "lines": [
+          "JIT  /  BACKEND ENGINEER",
+          "",
+          "FOCUS",
+          "Retrieval · vector search · infrastructure · AI backends",
+          "",
+          "EDUCATION",
+          "B.Tech Computer Science",
+          "Sister Nivedita University · Kolkata · 2023–2027",
+          "CGPA 8.21",
+          "",
+          "COMMUNITY",
+          "Development Lead · LNC Network",
+          "Leading an 18-member open-source developer community.",
+          "",
+          "SELECTED PROJECTS",
+          "Cartography — semantic retrieval microservice · shipped",
+          "DandelionDB — embedded vector database for edge devices · in progress",
+          "C++ webserver — handwritten, runs on Windows · running",
+          "Small language model — trained from scratch on my GPU",
+          "Game of Life — reseeds without visual jumps",
+          "",
+          "CURRENTLY",
+          "Open to software engineering roles. Preparing DSA, systems, and backend interviews.",
+          "Graduating in 2027; available sooner for the right team."
+        ]
+      },
+      "contact": {
+        "eyebrow": "FILE  /  contact.txt",
+        "title": "Leave a signal",
+        "lines": [
+          "OPEN CHANNELS",
+          "",
+          "EMAIL      you@example.com",
+          "GITHUB     github.com/yourname",
+          "LINKEDIN   linkedin.com/in/yourname",
+          "",
+          "Open to software engineering roles.",
+          "Graduating in 2027; can start sooner for the right team."
+        ]
+      },
+      "about": {
+        "eyebrow": "FILE  /  about.txt",
+        "title": "A person, in brief",
+        "lines": [
+          "Hey, I'm Jit.",
+          "",
+          "I'm a backend engineer focused on retrieval, vector search, infrastructure, and AI systems.",
+          "",
+          "I lead development at LNC Network, an 18-member open-source developer community.",
+          "",
+          "I like building the underlying systems myself: from semantic retrieval and embedded vector databases to a webserver in C++ and a small language model trained on my own GPU.",
+          "",
+          "B.Tech Computer Science · Sister Nivedita University, Kolkata · 2023–2027 · CGPA 8.21"
+        ]
+      }
+    }
+  },
+  "fileViewer": {
+    "readOnly": "READ ONLY",
+    "encoding": "UTF-8"
+  }
+}
