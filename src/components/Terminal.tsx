@@ -3,7 +3,7 @@
 import { FormEvent, KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
 
 type TabKind = "terminal" | "resume" | "contact" | "about";
-type Line = { text: string; kind?: "command" | "muted" | "accent" | "error" | "success" | "headline" };
+type Line = { text: string; kind?: "command" | "muted" | "accent" | "error" | "success" | "headline" | "log-entry" };
 type Tab = { id: string; title: string; kind: TabKind; lines: Line[] };
 
 const glyphs: Record<string, string[]> = {
@@ -52,13 +52,10 @@ const logFiles: { path: string; records: LogRecord[] }[] = [
 function formatRecords(files: typeof logFiles): Line[] {
   return files.flatMap(({ path, records }) => [
     { text: `==> ${path} <==`, kind: "accent" as const },
-    ...records.flatMap((record) => [
-      { text: record.time },
-      { text: record.level, kind: record.level === "ERROR" ? "error" as const : record.level === "WARN" ? "muted" as const : "success" as const },
-      { text: record.service, kind: "accent" as const },
-      ...record.message.split("\n").map((text) => ({ text })),
-      { text: "" },
-    ]),
+    ...records.map((record) => ({
+      text: `${record.time}  ${record.level.padEnd(5)}  ${record.service.padEnd(12)}  ${record.message.replace(/\s*\n\s*/g, " · ")}`,
+      kind: record.level === "ERROR" ? "error" as const : record.level === "WARN" ? "muted" as const : "log-entry" as const,
+    })),
   ]);
 }
 
