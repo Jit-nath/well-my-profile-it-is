@@ -30,22 +30,22 @@ const logFiles: { path: string; records: LogRecord[] }[] = [
     { time: "2026-12-15 03:41:26", level: "WARN", service: "sleep", message: "resource below threshold, continuing anyway" },
   ]},
   { path: "/var/log/jit/whoami.log", records: [
-    { time: "2026-12-15 03:41:33", level: "INFO", service: "profile", message: "name=Jit role=backend engineer focus=retrieval, vector search, infra" },
-    { time: "2026-12-15 03:41:37", level: "INFO", service: "edu", message: "B.Tech Computer Science, Sister Nivedita University, Kolkata, 2023 to 2027, cgpa=8.21" },
-    { time: "2026-12-15 03:41:38", level: "INFO", service: "community", message: "Development Lead at LNC Network, 18-member open-source developer community" },
+    { time: "2026-12-15 03:41:33", level: "INFO", service: "profile", message: "name=Jit\nrole=backend engineer\nfocus=retrieval, vector search, infra" },
+    { time: "2026-12-15 03:41:37", level: "INFO", service: "edu", message: "B.Tech Computer Science\nSister Nivedita University, Kolkata\n2023 to 2027\ncgpa=8.21" },
+    { time: "2026-12-15 03:41:38", level: "INFO", service: "community", message: "Development Lead at LNC Network\n18-member open-source developer community" },
   ]},
   { path: "/var/log/jit/services.log", records: [
-    { time: "2026-12-15 03:41:45", level: "INFO", service: "cartography", message: "semantic retrieval microservice, status=shipped" },
-    { time: "2026-12-15 03:41:49", level: "INFO", service: "dandeliondb", message: "embedded vector database for edge devices, aiming to be the SQLite of vector DBs, status=in progress" },
-    { time: "2026-12-15 03:41:51", level: "INFO", service: "c-server", message: "hand-written C++ webserver on Windows, status=running" },
-    { time: "2026-12-15 03:41:57", level: "DEBUG", service: "slm", message: "small language model trained from scratch on my own GPU, loss still falling" },
-    { time: "2026-12-15 03:42:01", level: "DEBUG", service: "life.ts", message: "Game of Life that reseeds itself instead of dying out, no visual jumps" },
-    { time: "2026-12-15 03:42:03", level: "ERROR", service: "langchain", message: "dependency not found, writing the replacement myself" },
+    { time: "2026-12-15 03:41:45", level: "INFO", service: "cartography", message: "semantic retrieval microservice\nstatus=shipped" },
+    { time: "2026-12-15 03:41:49", level: "INFO", service: "dandeliondb", message: "embedded vector database for edge devices\naiming to be the SQLite of vector DBs\nstatus=in progress" },
+    { time: "2026-12-15 03:41:51", level: "INFO", service: "c-server", message: "hand-written C++ webserver on Windows\nstatus=running" },
+    { time: "2026-12-15 03:41:57", level: "DEBUG", service: "slm", message: "small language model trained from scratch on my own GPU\nloss still falling" },
+    { time: "2026-12-15 03:42:01", level: "DEBUG", service: "life.ts", message: "Game of Life that reseeds itself instead of dying out\nno visual jumps" },
+    { time: "2026-12-15 03:42:03", level: "ERROR", service: "langchain", message: "dependency not found\nwriting the replacement myself" },
   ]},
   { path: "/var/log/jit/hiring.log", records: [
-    { time: "2026-12-15 03:42:06", level: "WARN", service: "job-search", message: "open to software engineering roles, interview prep: DSA, systems, backend" },
-    { time: "2026-12-15 03:42:10", level: "INFO", service: "availability", message: "graduating 2027, can start sooner for the right team" },
-    { time: "2026-12-15 03:42:15", level: "INFO", service: "contact", message: "email=you@example.com github=github.com/yourname linkedin=/in/yourname" },
+    { time: "2026-12-15 03:42:06", level: "WARN", service: "job-search", message: "open to software engineering roles\ninterview prep: DSA, systems, backend" },
+    { time: "2026-12-15 03:42:10", level: "INFO", service: "availability", message: "graduating 2027\ncan start sooner for the right team" },
+    { time: "2026-12-15 03:42:15", level: "INFO", service: "contact", message: "email=you@example.com\ngithub=github.com/yourname\nlinkedin=/in/yourname" },
   ]},
 ];
 
@@ -56,7 +56,8 @@ function formatRecords(files: typeof logFiles): Line[] {
       { text: record.time },
       { text: record.level, kind: record.level === "ERROR" ? "error" as const : record.level === "WARN" ? "muted" as const : "success" as const },
       { text: record.service, kind: "accent" as const },
-      { text: record.message },
+      ...record.message.split("\n").map((text) => ({ text })),
+      { text: "" },
     ]),
   ]);
 }
